@@ -772,6 +772,14 @@ def fetch_finess(groups, rejected, limit, cache_dir, required_numbers, category_
                         continue
                     address = (ege.get("adresse") or [{}])[0]
                     category_code = clean_text(ege.get("categorieentiteGeographiqueExercice"))
+                    if not category_code:
+                        rejected.append({
+                            "reason": "missing_finess_category",
+                            "source": "FINESS",
+                            "sourceId": ege_info.get("numFinessEge"),
+                        })
+                        stats["rejectedNumbers"] += 1
+                        continue
                     category_label = category_labels.get(category_code, "")
                     category_codes[category_code] += 1
                     if not category_label:
