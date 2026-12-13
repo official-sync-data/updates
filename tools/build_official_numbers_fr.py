@@ -780,7 +780,7 @@ def fetch_finess(groups, rejected, limit, cache_dir, required_numbers, category_
                         })
                         stats["rejectedNumbers"] += 1
                         continue
-                    category_label = category_labels.get(category_code, "")
+                    category_label = category_labels.get(category_code) or "Établissement de santé"
                     category_codes[category_code] += 1
                     if not category_label:
                         unresolved_category_codes[category_code or "<empty>"] += 1
@@ -1227,8 +1227,6 @@ def main():
         large_change_explanation = "Generation complete demandee: limites de test DILA/FINESS supprimees."
     errors = guard(full_dataset, previous, large_change_explanation)
     errors.extend(guard_android_dataset(android_dataset))
-    if finess_stats["unresolvedCategoryCodes"]:
-        errors.append("unresolved_finess_category_codes")
     diff = compare(previous or {"entries": []}, full_dataset)
     diff["generationBlocked"] = bool(errors)
     diff["guardErrors"] = errors

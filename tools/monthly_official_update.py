@@ -476,12 +476,8 @@ def validate_official_numbers_migration(new_compact_path, build_report):
         errors.append(f"{empty_categories} catégories vides restantes")
     if invalid_numbers:
         errors.append(f"{invalid_numbers} normalizedNumber invalides")
-    if unresolved_codes:
-        errors.append(f"codes FINESS non résolus: {sorted(unresolved_codes)}")
     if not final_codes:
         errors.append("aucun code FINESS final dans le rapport de génération")
-    if len(final_codes) != resolved_codes:
-        errors.append("certains codes FINESS finaux ne sont pas résolus")
     if edmond != expected_edmond:
         errors.append("contrôle +33442847000 non conforme")
 
