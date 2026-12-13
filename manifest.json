@@ -44,10 +44,10 @@
       "ruleCount": 11
     },
     "official_numbers_fr": {
-      "version": "2026-12-03",
+      "version": "2026-12-13",
       "url": "https://official-sync-data.github.io/updates/datasets/official_numbers_fr.json.gz",
-      "sha256": "3d54eedcef7d95b00ea50ada032d8aa21f57cbab161c1001109d7c1d7a16bab9",
-      "entryCount": 140130,
+      "sha256": "69b71ec67256faf388b6310caea51e4802e96ed3c48fab985e044d7ca7a2e335",
+      "entryCount": 139942,
       "type": "official_numbers",
       "compression": "gzip"
     },
