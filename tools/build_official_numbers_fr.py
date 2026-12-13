@@ -1053,6 +1053,9 @@ def compare(previous, new):
 
 
 def build_android_dataset(full_dataset):
+    # Keep valid official numbers usable when an upstream source omits a label.
+    # Technical FINESS labels are still rejected by guard_android_dataset.
+    fallback_category = "Numéro officiel"
     compact_entries = []
     for entry in full_dataset.get("entries", []):
         if entry.get("dilaResolutionStatus") == DILA_RESOLUTION_AMBIGUOUS:
@@ -1064,8 +1067,7 @@ def build_android_dataset(full_dataset):
             item["c"] = entry.get("city")
         elif entry.get("department"):
             item["dep"] = entry.get("department")
-        if entry.get("category"):
-            item["t"] = entry.get("category")
+        item["t"] = entry.get("category") or fallback_category
         compact_entries.append(item)
     return OrderedDict(
         schemaVersion=1,
